@@ -89,6 +89,31 @@ export default function PaperForm() {
     await axios.delete(`http://localhost:8080/api/papers/${id}`);
     fetchPapers();
   };
+  // eslint-disable-next-line no-unused-vars
+  const handleAddPaper = () => {
+  if (!formData.title || !formData.authors || !formData.journal || !formData.year) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  const newPaper = {
+    id: papers.length + 1,
+    ...formData
+  };
+
+  setPapers([...papers, newPaper]);
+
+  // clear form
+  setFormData({
+    title: "",
+    authors: "",
+    journal: "",
+    year: "",
+    volume: "",
+    pages: ""
+  });
+};
+
 
   // 🔹 Edit
   const handleEdit = (paper) => {
